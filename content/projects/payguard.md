@@ -6,14 +6,14 @@ featured: false
 order: 5
 status: In progress
 stack: [Java, Spring Boot, MySQL, MongoDB, React, TypeScript, Docker, Prometheus]
-tags: [Java, Backend, Fintech, Security]
+tags: [Java, Backend, Security, React]
 github: https://github.com/SakthiQ/Payguard
 highlights:
   - Rule-based fraud detection with an analyst review queue
   - Idempotent, ACID transaction processing with audit logging
 ---
 
-A production-inspired fintech backend for wallet-based payments.
+A payments backend has to avoid two failures: moving money twice and missing fraud. PayGuard is a production-inspired wallet payment backend built around both.
 
 - **Three roles:** customers (wallets, beneficiaries, transfers, history), fraud analysts (review, approve or decline flagged transactions with notes) and administrators (users, account freezes, fraud rules, blacklists).
 - **Reliable money movement:** ACID transactions, idempotency keys and explicit transaction states.

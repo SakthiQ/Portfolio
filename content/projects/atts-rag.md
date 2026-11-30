@@ -14,7 +14,7 @@ highlights:
   - Multi-tenant accounts, roles, 2FA and a hash-chained audit log, backed by 515 tests
 ---
 
-Sakthi's capstone project at VIT.
+My capstone project at VIT.
 
 ## The problem
 Teams want to ask questions about their own documents with an LLM, but they can't risk three things: data leaving the building, prompt-injection attacks (including hidden instructions planted inside uploaded files), and confident answers the documents don't support.

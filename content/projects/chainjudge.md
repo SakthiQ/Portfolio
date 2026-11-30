@@ -6,7 +6,7 @@ featured: false
 order: 7
 status: Complete
 stack: [Solidity, Hardhat, React 18, ethers.js, IPFS, ERC-721]
-tags: [Blockchain, React]
+tags: [Blockchain, Security, React]
 github: https://github.com/SakthiQ/blockchain-project
 highlights:
   - Commit-reveal blind scoring and conflict-of-interest recusal
@@ -14,7 +14,7 @@ highlights:
   - 38 contract tests, all passing
 ---
 
-An undergraduate capstone that expands a 4-module research-paper design into a 4-tier architecture with 17 features.
+Hackathon judging runs on trust: judges can copy or coordinate scores, and results can be changed after the fact. ChainJudge, an undergraduate capstone, moves scoring onto EVM smart contracts so every score and result is on the record. It grows a 4-module design from a research paper into a 4-tier architecture with 17 features.
 
 - **Commit-reveal blind scoring** so judges can't copy each other's scores.
 - **Trimmed-mean, quorum-gated leaderboard** with deterministic 5-tier tie-breaking.

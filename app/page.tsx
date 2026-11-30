@@ -6,7 +6,7 @@ import { Skills } from "@/components/sections/Skills";
 import { GithubActivity } from "@/components/sections/GithubActivity";
 import { Timeline } from "@/components/sections/Timeline";
 import { Contact } from "@/components/sections/Contact";
-import { getAllTags, getProjectSummaries } from "@/lib/content";
+import { getAllTags, getProjects, getProjectSummaries } from "@/lib/content";
 
 export const revalidate = 3600;
 
@@ -17,10 +17,10 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <About projectCount={projects.length} />
+      <About />
       <Featured projects={featured} />
       <ProjectsGrid projects={projects} tags={getAllTags()} />
-      <Skills projects={projects} />
+      <Skills projects={getProjects()} />
       <GithubActivity />
       <Timeline />
       <Contact />

@@ -6,7 +6,7 @@ featured: true
 order: 2
 status: Active
 stack: [Python, FastAPI, React 18, TypeScript, Vite, SQLAlchemy, PostgreSQL, Redis, Alembic, Docker, Nginx]
-tags: [Python, Backend, React, Distributed Systems]
+tags: [Python, Backend, Distributed Systems, React, Healthcare]
 github: https://github.com/SakthiQ/Healthcare-Appointment-Follow-up-Manager
 highlights:
   - Anti-double-booking engine using Redis locks plus database transaction checks

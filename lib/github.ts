@@ -39,7 +39,11 @@ export async function getGithubStats(): Promise<GithubStats | null> {
         .map(([name, count]) => ({ name, count }))
         .sort((a, b) => b.count - a.count)
         .slice(0, 6),
-      recent: repos.slice(0, 6).map((r) => ({
+      // Skip the profile README repo (named after the user): it isn't a project.
+      recent: repos
+        .filter((r) => r.name.toLowerCase() !== site.githubUser.toLowerCase())
+        .slice(0, 6)
+        .map((r) => ({
         name: r.name,
         url: r.html_url,
         description: r.description ?? "",

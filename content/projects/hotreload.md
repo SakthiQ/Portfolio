@@ -6,7 +6,7 @@ featured: false
 order: 4
 status: Complete
 stack: [Go, fsnotify, GitHub Actions]
-tags: [Go, Developer Tools]
+tags: [Developer Tools]
 github: https://github.com/SakthiQ/hotreload
 highlights:
   - About 700 lines of Go with a single dependency
