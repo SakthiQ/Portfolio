@@ -6,7 +6,7 @@ featured: false
 order: 3
 status: Complete
 stack: [Java 21, Spring Boot 3.5, React 19, MySQL, Quartz, AES-256-GCM, AWS S3, Azure Blob, GCS]
-tags: [Java, Backend, Databases, Cloud]
+tags: [Java, Backend, Databases, React]
 github: https://github.com/SakthiQ/BitByBit
 highlights:
   - Backs up three database engines to four destinations
@@ -14,7 +14,7 @@ highlights:
   - 112 passing tests
 ---
 
-BitbyBit backs up *other people's* databases. Users register connection profiles and run backups on demand or on a Quartz cron schedule.
+A backup is only worth something if it restores. BitbyBit backs up *other people's* databases and checks every backup before it restores it. Users register connection profiles and run backups on demand or on a Quartz cron schedule.
 
 - **Three engines:** MySQL, PostgreSQL and MongoDB, through `mysqldump`, `pg_dump` and `mongodump`.
 - **Four destinations:** local disk, AWS S3, Azure Blob Storage and Google Cloud Storage.

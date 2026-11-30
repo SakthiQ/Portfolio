@@ -6,12 +6,12 @@ featured: false
 order: 10
 status: Complete
 stack: [JavaScript, React, Node.js, Vercel]
-tags: [React, Full-stack]
+tags: [React]
 highlights:
   - QR-code ordering and real-time order status
 ---
 
-A canteen ordering app for students.
+A food ordering app for students at a college canteen, built with React and Node.js and deployed on Vercel.
 
 - Browse today's menu and filter by Meals, Snacks, Beverages and Desserts.
 - Order in a few taps or by scanning a QR code at the counter.

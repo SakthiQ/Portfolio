@@ -6,7 +6,7 @@ export const site = {
   handle: "sakthi",
   role: "Backend & AI Engineer",
   tagline:
-    "I build backend systems and AI applications you can trust: answers that are verified, bookings that can't collide, and tools that admit what they don't know.",
+    "CS student at VIT and former AI intern at Hexaware. I build backends that stay correct under load and AI that checks every answer against its source.",
   education: "B.Tech in Computer Science and Engineering, Vellore Institute of Technology (VIT), Vellore, 2023–2027",
   location: "",
   email: "sakthinarayanvinodhkannan@gmail.com",
@@ -30,42 +30,34 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Cloud & DevOps", items: ["Docker", "AWS", "Oracle Cloud (OCI)", "Nginx", "GitHub Actions", "Azure Blob", "GCS", "Prometheus", "Git"] },
 ];
 
+// Work, certification, leadership and education only, newest first. Projects have their own section.
 export const timeline: { when: string; title: string; detail: string }[] = [
   {
     when: "May – Jul 2026",
     title: "AI Intern · Hexaware Technologies",
     detail:
-      "Built 4+ AI agents on Oracle Fusion Cloud AI Agent Studio across two supply-chain domains (Inventory Management and Procurement), integrating enterprise APIs and structured business data, and refining prompts and workflows for retrieval and task automation.",
-  },
-  {
-    when: "2026",
-    title: "Secure AI and reliable backends",
-    detail: "Built ATTS-RAG (VIT capstone), the Healthcare Appointment Manager, PayGuard and the Medical Miscommunication Detector.",
+      "Built 4+ AI agents in Oracle Fusion Cloud AI Agent Studio for two supply-chain domains, Inventory Management and Procurement. The agents combine business context, structured data and enterprise APIs, and I used prompt engineering to improve how they retrieve information and automate tasks.",
   },
   {
     when: "2025",
     title: "Oracle Cloud Infrastructure 2025 Certified Generative AI Professional",
-    detail: "Certification in generative AI on Oracle Cloud Infrastructure.",
+    detail: "Oracle's professional certification in generative AI: large language models, retrieval-augmented generation and building AI applications on OCI.",
   },
   {
     when: "Jun 2025",
     title: "SAP Intern · Wheels India Limited",
-    detail: "Learned SAP-based enterprise operations: ERP workflows, process requirements, data flows and system interactions across business functions.",
+    detail: "Learned how SAP ERP runs day-to-day enterprise operations: process requirements, data flows and how systems interact across business functions.",
   },
   {
-    when: "2025",
-    title: "Systems and tooling",
-    detail: "Built BitbyBit (multi-database backups), hotreload (Go), ChainJudge (blockchain capstone) and DCT forgery detection.",
-  },
-  {
-    when: "VIT E-Cell",
-    title: "Marketing Executive, POC for LinkedIn",
-    detail: "Marketing Executive and point of contact for LinkedIn outreach. Grew the club’s Instagram by 1,500+ followers and helped mobilise students for E-Summit (3,500+ participants).",
+    when: "During B.Tech",
+    title: "Marketing Executive · VIT E-Cell",
+    detail: "Point of contact for the club's LinkedIn outreach. Grew its Instagram by 1,500+ followers and helped bring students to E-Summit, which drew 3,500+ participants.",
   },
   {
     when: "2023 – 2027",
-    title: "B.Tech, Computer Science and Engineering",
-    detail: "Vellore Institute of Technology (VIT), Vellore.",
+    title: "B.Tech, Computer Science and Engineering · VIT Vellore",
+    detail:
+      "Vellore Institute of Technology. Core coursework: data structures and algorithms, OOP, DBMS, operating systems, computer networks, software engineering, AI/ML and NLP.",
   },
 ];
 

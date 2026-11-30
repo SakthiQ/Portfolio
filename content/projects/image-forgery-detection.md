@@ -6,13 +6,13 @@ featured: false
 order: 8
 status: Complete
 stack: [Python, FastAPI, NumPy, React, Vite, Docker]
-tags: [Python, AI/ML, Computer Vision]
+tags: [Python, AI/ML, React]
 highlights:
   - Multi-scale DCT features with chi-square testing
   - Outputs heatmaps and masks of suspected tampering
 ---
 
-A multi-scale image forgery detection system.
+An edited region of a photo often carries different compression traces from the rest of the image, even when it looks seamless. This system looks for those differences.
 
 - Splits images into a pyramid of scales and runs **DCT (discrete cosine transform)** frequency analysis on each.
 - Extracts kurtosis, entropy and variance features and applies **chi-square tests** to flag regions that don't match the rest of the image.

@@ -1,39 +1,39 @@
 import { Reveal, SectionHeading } from "../Reveal";
 import { site, timeline } from "@/lib/site";
-import { Compass, GraduationCap, Hammer, Wrench } from "lucide-react";
+import { BrainCircuit, Server, Users, Wrench } from "lucide-react";
 
-// Four short cards: who I am, what I've built, what I'm into, how I work.
-// Everything here comes from the projects, resume and timeline already on this site.
+// Each card adds something the paragraphs above don't already say.
+// Every fact here comes from the resume, the project write-ups or the timeline.
 const cards = [
   {
-    Icon: GraduationCap,
-    title: "Who I am",
-    text: "A Computer Science student at VIT Vellore, graduating in 2027. AI intern at Hexaware Technologies, and an Oracle Cloud Generative AI certified professional.",
+    Icon: Server,
+    title: "Backend",
+    text: "Concurrency control, Redis distributed locks, the transactional outbox and idempotent payments: the parts that keep data correct when many requests arrive at once.",
   },
   {
-    Icon: Hammer,
-    title: "What I've built",
-    text: "A local RAG system that checks its own answers, an appointment platform that can't double-book, a database backup tool, a payments backend with fraud rules, and more.",
-  },
-  {
-    Icon: Compass,
-    title: "What I'm into",
-    text: "Distributed systems and AI systems: making them correct, secure and trustworthy. Away from the keyboard it’s football, cricket and Red Dead Redemption 2.",
+    Icon: BrainCircuit,
+    title: "AI",
+    text: "Retrieval-augmented generation that verifies each sentence against its source, defenses against prompt injection, and enterprise AI agents on Oracle Fusion Cloud.",
   },
   {
     Icon: Wrench,
     title: "How I work",
-    text: "I check things: answers against their sources, backups against checksums, bookings against race conditions. I'd rather ship a small readable tool than a big framework.",
+    text: "Tests ship with the code: 515 in ATTS-RAG, 137 in the Healthcare Manager, 112 in BitbyBit. And I'd rather a tool say “ask your doctor” than guess.",
+  },
+  {
+    Icon: Users,
+    title: "Beyond code",
+    text: "Marketing Executive at VIT E-Cell, where I ran LinkedIn outreach and grew the club’s Instagram by 1,500+ followers. Off the clock: football, cricket and Red Dead Redemption 2.",
   },
 ];
 
-export function About({ projectCount }: { projectCount: number }) {
+export function About() {
   const internships = timeline.filter((t) => /Intern ·/.test(t.title)).length;
-  const gradYear = site.education.match(/(\d{4})\s*$/)?.[1];
+  // 515 (ATTS-RAG) + 137 (Healthcare Manager) + 112 (BitbyBit) + 38 (ChainJudge), from the project pages.
   const stats: [string | number, string][] = [
-    [projectCount, "projects built"],
     [internships, "internships"],
-    ...(gradYear ? ([[gradYear, "graduating"]] as [string, string][]) : []),
+    ["4+", "AI agents at Hexaware"],
+    ["800+", "automated tests"],
   ];
 
   return (
@@ -44,22 +44,24 @@ export function About({ projectCount }: { projectCount: number }) {
           <div className="space-y-4 text-lg leading-relaxed text-muted">
             <p>
               I&apos;m <span className="text-fg">{site.fullName}</span>, a Computer Science undergraduate at{" "}
-              <span className="text-fg">VIT Vellore</span> who likes the hard, unglamorous parts of software: making sure
-              two patients can&apos;t book the same slot, that a backup can actually be restored, and that an AI answer is
-              backed by evidence.
+              <span className="text-fg">VIT Vellore</span>, graduating in 2027. I like the parts of software that have to
+              be right: two patients must never get the same slot, a backup has to restore, and an AI answer needs
+              evidence behind every sentence.
             </p>
             <p>
-              As an <span className="text-fg">AI Intern at Hexaware Technologies</span>, I built 4+ AI agents on Oracle
-              Fusion Cloud for inventory management and procurement.
+              From May to July 2026 I was an <span className="text-fg">AI Intern at Hexaware Technologies</span>, building
+              AI agents in Oracle Fusion Cloud for inventory management and procurement. I&apos;m also an Oracle Cloud
+              Infrastructure 2025 Certified Generative AI Professional.
             </p>
             <p>
-              I work mostly in <span className="text-fg">Python, Java and TypeScript</span>, with side trips into Go,
-              Solidity and Flutter. This site&apos;s AI assistant knows all of it, so ask it anything.
+              I mostly write <span className="text-fg">Python (FastAPI)</span> and{" "}
+              <span className="text-fg">Java (Spring Boot)</span>, with React and TypeScript on the front end. The AI
+              assistant on this site knows all of my work, so ask it anything.
             </p>
           </div>
           <dl className="mt-8 grid grid-cols-3 gap-4 border-y border-line py-6 font-mono">
             {stats.map(([n, label]) => (
-              <div key={label}>
+              <div key={label} className="flex flex-col justify-between">
                 <dt className="text-xs text-faint">{label}</dt>
                 <dd className="mt-1 text-2xl text-accent">{n}</dd>
               </div>

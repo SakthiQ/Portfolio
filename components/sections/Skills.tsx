@@ -1,28 +1,46 @@
 import Link from "next/link";
 import { Reveal, SectionHeading } from "../Reveal";
 import { skills } from "@/lib/site";
-import type { ProjectSummary } from "@/lib/types";
+import type { Project } from "@/lib/types";
 
-// Links each skill to the projects whose stack mentions it.
-function usedIn(skill: string, projects: ProjectSummary[]) {
-  const s = skill.toLowerCase();
-  return projects.filter((p) =>
-    [...p.stack, ...p.tags].some((x) => {
-      const v = x.toLowerCase();
-      return v === s || v.startsWith(s + " ") || (s.length > 3 && v.includes(s));
-    }),
+// Other ways a skill is written in the project write-ups.
+const ALIASES: Record<string, string[]> = {
+  LLMs: ["LLM", "Llama 3"],
+  "REST APIs": ["REST API"],
+  "JWT / RBAC": ["roles"],
+  "Prompt-injection defense": ["prompt injection", "prompt-injection"],
+};
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Whole-word match, so "Java" doesn't match "JavaScript" and "SQL" doesn't match "NoSQL".
+const word = (t: string, flags = "") => new RegExp(`(^|[^A-Za-z0-9])${escape(t)}(?![A-Za-z0-9])`, flags);
+
+// Links each skill to the projects that use it: by stack and tags (any case), then by
+// the write-up text (case-sensitive, so "Go" doesn't match the English word "go").
+function usedIn(skill: string, projects: Project[]) {
+  const inStack = word(skill, "i");
+  const inText = [skill, ...(ALIASES[skill] ?? [])].map((t) => word(t));
+  return projects.filter(
+    (p) =>
+      [...p.stack, ...p.tags].some((x) => inStack.test(x)) ||
+      inText.some((re) => re.test([p.title, ...p.highlights, p.body].join("\n"))),
   );
 }
 
-export function Skills({ projects }: { projects: ProjectSummary[] }) {
+export function Skills({ projects }: { projects: Project[] }) {
   return (
     <section id="skills" className="relative z-10 mx-auto max-w-6xl px-4 py-24 sm:px-6">
-      <SectionHeading index="04" title="Skills" subtitle="Hover a skill to see where I've used it." />
+      <SectionHeading
+        index="04"
+        title="Skills"
+        subtitle="The number on a skill is how many projects on this site use it. Hover or tap to see which."
+      />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((g, i) => (
           <Reveal key={g.group} delay={i * 0.04}>
             <div className="h-full rounded-xl border border-line bg-surface p-5">
-              <h3 className="font-mono text-sm text-accent">{g.group.toLowerCase().replace(/ /g, "_")}</h3>
+              <h3 className="font-mono text-sm text-accent">{g.group.toLowerCase()}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {g.items.map((item) => {
                   const used = usedIn(item, projects);

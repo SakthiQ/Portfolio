@@ -42,8 +42,7 @@ export function buildFs(projects: ProjectSummary[]): VDir {
       "→ status: B.Tech CSE '27 (VIT) · open to backend & AI roles",
     ]),
     "skills.txt": file(skills.map((g) => `${g.group.toLowerCase()}: ${g.items.join(", ")}`)),
-    // Work and leadership only. The website's Journey section also mixes in education,
-    // certification and project summaries, so it is not reused here.
+    // Work and leadership only; education and certification go in education.txt.
     "experience.txt": file(
       timeline
         .filter((t) => /Intern ·|Marketing Executive/.test(t.title))

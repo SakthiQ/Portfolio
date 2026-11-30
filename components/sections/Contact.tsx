@@ -25,8 +25,8 @@ export function Contact() {
                 Building something where correctness matters?
               </p>
               <p className="mt-3 text-muted">
-                I&apos;m open to internships and engineering roles in backend, AI and full-stack work. Reach out directly, or let
-                the AI assistant answer your questions first.
+                I graduate in 2027 and I&apos;m open to internships and engineering roles in backend, AI and full-stack work.
+                Reach out directly, or let the AI assistant answer your questions first.
               </p>
               <OpenChatButton className="mt-6">
                 <MessageSquareText size={15} aria-hidden /> Ask the AI about me

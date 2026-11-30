@@ -6,7 +6,7 @@ featured: false
 order: 11
 status: In progress
 stack: [Dart, Flutter]
-tags: [Flutter, Mobile]
+tags: [Mobile]
 highlights:
   - Pure-Dart domain layer with Safe-to-Spend and anomaly detection
 ---
