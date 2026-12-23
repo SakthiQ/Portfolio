@@ -1,11 +1,13 @@
-import Link from "next/link";
-import { Reveal, SectionHeading } from "../Reveal";
+import { SectionHeading } from "../SectionHeading";
+import { SkillsList } from "./SkillsList";
 import { skills } from "@/lib/site";
 import type { Project } from "@/lib/types";
 
 // Other ways a skill is written in the project write-ups.
 const ALIASES: Record<string, string[]> = {
-  LLMs: ["LLM", "Llama 3"],
+  LLMs: ["LLM", "Llama 3", "language model"],
+  "AI Agents": ["Agents"],
+  Evals: ["benchmark"],
   "REST APIs": ["REST API"],
   "JWT / RBAC": ["roles"],
   "Prompt-injection defense": ["prompt injection", "prompt-injection"],
@@ -29,47 +31,18 @@ function usedIn(skill: string, projects: Project[]) {
 }
 
 export function Skills({ projects }: { projects: Project[] }) {
+  const groups = skills.map((g) => ({
+    group: g.group,
+    items: g.items.map((name) => ({ name, used: usedIn(name, projects).map(({ slug, title }) => ({ slug, title })) })),
+  }));
   return (
-    <section id="skills" className="relative z-10 mx-auto max-w-6xl px-4 py-24 sm:px-6">
-      <SectionHeading
-        index="04"
-        title="Skills"
-        subtitle="The number on a skill is how many projects on this site use it. Hover or tap to see which."
-      />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((g, i) => (
-          <Reveal key={g.group} delay={i * 0.04}>
-            <div className="h-full rounded-xl border border-line bg-surface p-5">
-              <h3 className="font-mono text-sm text-accent">{g.group.toLowerCase()}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {g.items.map((item) => {
-                  const used = usedIn(item, projects);
-                  return (
-                    <li key={item} className="group relative">
-                      <span
-                        tabIndex={used.length ? 0 : undefined}
-                        className="inline-block cursor-default rounded-md border border-line bg-bg/60 px-2.5 py-1 text-sm text-[#c9d3de] transition group-hover:border-accent/50 group-focus-within:border-accent/50"
-                      >
-                        {item}
-                        {used.length > 0 && <sup className="ml-1 font-mono text-[10px] text-faint">{used.length}</sup>}
-                      </span>
-                      {used.length > 0 && (
-                        <div className="invisible absolute bottom-full left-0 z-20 mb-2 w-56 rounded-lg border border-line bg-surface-2 p-2 opacity-0 shadow-xl transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                          <p className="mb-1 font-mono text-[10px] text-faint">used in</p>
-                          {used.map((p) => (
-                            <Link key={p.slug} href={`/projects/${p.slug}`} className="block truncate rounded px-1 py-0.5 text-xs text-cyan hover:bg-surface">
-                              {p.title}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </Reveal>
-        ))}
+    <section id="skills" className="border-t border-line bg-surface">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <SectionHeading
+          title="Skills"
+          subtitle="Highlighted skills are used in a project on this site. Select one to see where. The rest come from coursework, internships or certification."
+        />
+        <SkillsList groups={groups} />
       </div>
     </section>
   );

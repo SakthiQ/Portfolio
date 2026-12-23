@@ -7,6 +7,8 @@ import { streamChat } from "@/lib/chatClient";
 
 type ChatContextValue = {
   open: boolean;
+  recruiter: boolean; // the message box expects a pasted job description
+  setRecruiter: (v: boolean) => void;
   setOpen: (v: boolean) => void;
   messages: ChatMessage[];
   streaming: boolean;
@@ -40,6 +42,7 @@ export function scrollToId(id: string) {
 
 export function ChatProvider({ children, projects }: { children: ReactNode; projects: ProjectSummary[] }) {
   const [open, setOpen] = useState(false);
+  const [recruiter, setRecruiter] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [streaming, setStreaming] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
@@ -133,7 +136,7 @@ export function ChatProvider({ children, projects }: { children: ReactNode; proj
   }, []);
 
   return (
-    <ChatContext.Provider value={{ open, setOpen, messages, streaming, send, ask, reset, stop, runAction, projects }}>
+    <ChatContext.Provider value={{ open, setOpen, recruiter, setRecruiter, messages, streaming, send, ask, reset, stop, runAction, projects }}>
       {children}
     </ChatContext.Provider>
   );

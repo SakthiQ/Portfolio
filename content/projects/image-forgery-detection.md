@@ -3,7 +3,8 @@ title: Pyramid DCT Forgery Detection
 tagline: Finds tampered regions in images using multi-scale frequency analysis.
 year: 2025
 featured: false
-order: 8
+order: 9
+github: https://github.com/SakthiQ/pyramid-dct-forgery-detection
 status: Complete
 stack: [Python, FastAPI, NumPy, React, Vite, Docker]
 tags: [Python, AI/ML, React]

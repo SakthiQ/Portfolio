@@ -9,8 +9,8 @@ stack: [Python, FastAPI, LangChain, ChromaDB, Ollama, Llama 3, Streamlit, Docker
 tags: [Python, AI/ML, Security, Backend]
 github: https://github.com/SakthiQ/ATTS-RAG
 highlights:
-  - Three-layer security that blocks 87.5% of prompt-injection attacks
-  - Answer checking catches 98.8% of made-up answers by verifying every claim
+  - Blocks 87.5% of 40 hand-written prompt-injection attacks before they reach the documents
+  - Flags 98.8% of made-up answers on RAGTruth, a public benchmark (932 of 943)
   - Multi-tenant accounts, roles, 2FA and a hash-chained audit log, backed by 515 tests
 ---
 
@@ -31,9 +31,14 @@ Around the usual retrieve-and-answer loop it adds three security layers:
 Uploaded documents are scanned for hidden instructions before indexing, and suspicious passages are quarantined. A per-user suspicion score, fed by all three layers and decaying over time, tightens every threshold for that user.
 
 ## Results
-- The security layers **block 87.5% of prompt-injection attacks** and stop harmful content hidden inside documents.
-- Answer checking **catches 98.8% of made-up answers** by verifying every claim against the source document.
+- The threat gate **blocks 87.5% of 40 hand-written attacks**, up from 57.5% before the last redesign. It also blocks 2 of 32 harmless questions.
+- On the public RAGTruth benchmark, answer checking **flags 98.8% of made-up answers** (932 of 943), with no training on that data.
 - The system is covered by **515 tests**.
+
+## The trade-off
+The checker is strict, and that has a cost. On RAGTruth the default small model keeps only about 43% of the correct sentences; a larger model keeps about 58% and still flags 98.5% of made-up answers. For answers about company policy I would rather drop a true sentence than show a false one, but this is the part I most want to improve.
+
+The numbers and the scripts that produce them are in the repository, under `docs/Public_Benchmarks.md` and `docs/Layer1_Adaptive_Threat_Intelligence_Gate.md`.
 
 ## Architecture
 Question → threat gate → hybrid search (vector + keyword, reranked, scoped to tenant and clearance) → trust gate → local model drafts a cited answer → sentence-by-sentence verification → verified answer with `[E1]`, `[E2]` citations.

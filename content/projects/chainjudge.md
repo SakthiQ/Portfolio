@@ -3,7 +3,7 @@ title: ChainJudge
 tagline: Tamper-proof, anti-collusion hackathon judging on EVM smart contracts.
 year: 2025
 featured: false
-order: 7
+order: 8
 status: Complete
 stack: [Solidity, Hardhat, React 18, ethers.js, IPFS, ERC-721]
 tags: [Blockchain, Security, React]

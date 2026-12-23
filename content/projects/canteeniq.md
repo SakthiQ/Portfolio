@@ -3,7 +3,8 @@ title: CanteenIQ
 tagline: Online food ordering for a college canteen, with real-time order tracking.
 year: 2025
 featured: false
-order: 10
+order: 11
+github: https://github.com/SakthiQ/CanteenIQ
 status: Complete
 stack: [JavaScript, React, Node.js, Vercel]
 tags: [React]

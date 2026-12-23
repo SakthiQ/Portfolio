@@ -3,9 +3,9 @@ title: PayGuard
 tagline: A wallet payment platform with fraud detection and idempotent transactions.
 year: 2026
 featured: false
-order: 5
+order: 7
 status: In progress
-stack: [Java, Spring Boot, MySQL, MongoDB, React, TypeScript, Docker, Prometheus]
+stack: [Java, Spring Boot, MySQL, MongoDB, Redis, React, TypeScript, Docker, Prometheus]
 tags: [Java, Backend, Security, React]
 github: https://github.com/SakthiQ/Payguard
 highlights:

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "../useReducedMotion";
 import { scrollToId, useChat } from "../chat/ChatProvider";
 import { site, skills } from "@/lib/site";
 import { streamChat, type ChatTurn } from "@/lib/chatClient";
@@ -742,7 +742,7 @@ export function Terminal() {
 
   return (
     <div
-      className="overflow-clip rounded-xl border border-line bg-surface/90 shadow-2xl shadow-black/50 backdrop-blur"
+      className="overflow-clip rounded-[4px] border border-line bg-surface"
       onClick={() => {
         if (!window.getSelection()?.toString()) inputRef.current?.focus({ preventScroll: true });
       }}
@@ -755,7 +755,7 @@ export function Terminal() {
           {site.handle}@portfolio: {here}
         </span>
       </div>
-      <div ref={bodyRef} className="term-scroll h-[300px] overflow-y-auto p-4 font-mono text-[13px] leading-relaxed text-muted sm:h-[320px]">
+      <div ref={bodyRef} className="term-scroll h-[55vh] overflow-y-auto p-4 font-mono text-[13px] leading-relaxed text-muted sm:h-[60vh]">
         {lines.map((l, i) => (
           <div key={i} className="break-words">
             {l.kind === "cmd" ? (
