@@ -3,7 +3,7 @@ title: ExpenseX
 tagline: An offline-first expense tracker, built to learn Flutter properly.
 year: 2026
 featured: false
-order: 11
+order: 12
 status: In progress
 stack: [Dart, Flutter]
 tags: [Mobile]

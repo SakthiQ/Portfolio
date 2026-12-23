@@ -36,10 +36,10 @@ export function buildFs(projects: ProjectSummary[]): VDir {
       `education: ${site.education}`,
     ]),
     "focus.txt": file([
-      "→ secure, grounded AI: RAG that checks its own answers",
-      "→ reliable backends: locks, outboxes, idempotency",
+      "→ secure, grounded AI: answers checked against their sources",
+      "→ reliable backends: constraints, transactions, idempotency",
       "→ stack: Python, FastAPI, Java, Spring Boot, PostgreSQL, Redis",
-      "→ status: B.Tech CSE '27 (VIT) · open to backend & AI roles",
+      "→ status: B.Tech CSE '27 (VIT) · open to AI & backend roles",
     ]),
     "skills.txt": file(skills.map((g) => `${g.group.toLowerCase()}: ${g.items.join(", ")}`)),
     // Work and leadership only; education and certification go in education.txt.

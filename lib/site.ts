@@ -4,9 +4,9 @@ export const site = {
   name: "Sakthi",
   fullName: "Sakthi Narayan V",
   handle: "sakthi",
-  role: "Backend & AI Engineer",
+  role: "AI & Backend Engineer",
   tagline:
-    "CS student at VIT and former AI intern at Hexaware. I build backends that stay correct under load and AI that checks every answer against its source.",
+    "Computer science student at VIT Vellore and former AI intern at Hexaware. I build AI that shows its sources and backends that stay correct under load.",
   education: "B.Tech in Computer Science and Engineering, Vellore Institute of Technology (VIT), Vellore, 2023–2027",
   location: "",
   email: "sakthinarayanvinodhkannan@gmail.com",
@@ -15,7 +15,8 @@ export const site = {
   githubUser: "SakthiQ",
   linkedin: "https://www.linkedin.com/in/sakthinarayan-v",
   resume: "/Sakthi_Narayan_V_Resume.pdf", // file lives in public/
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
 };
 
 export const skills: { group: string; items: string[] }[] = [
@@ -23,11 +24,11 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Backend", items: ["FastAPI", "Spring Boot", "Spring Data JPA", "Node.js", "REST APIs", "SQLAlchemy", "Pydantic", "JWT / RBAC"] },
   {
     group: "AI / ML",
-    items: ["RAG", "LLMs", "AI Agents", "LangChain", "LangGraph", "LangFuse", "Evals", "Ollama", "Llama 3", "NLP", "PyTorch", "Hugging Face", "Prompt-injection defense"],
+    items: ["RAG", "LLMs", "AI Agents", "LangChain", "LangGraph", "LangFuse", "Evals", "Ollama", "Llama 3", "NLP", "PyTorch", "OpenCV", "Hugging Face", "Prompt-injection defense"],
   },
   { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "ChromaDB", "FAISS", "SQLGlot"] },
   { group: "Frontend", items: ["React", "Next.js", "Vite", "Tailwind CSS", "Streamlit", "Flutter"] },
-  { group: "Cloud & DevOps", items: ["Docker", "AWS", "Oracle Cloud (OCI)", "Nginx", "GitHub Actions", "Azure Blob", "GCS", "Prometheus", "Git"] },
+  { group: "Cloud & DevOps", items: ["Docker", "AWS", "Oracle Cloud (OCI)", "GitHub Actions", "Azure Blob", "GCS", "Prometheus", "Git"] },
 ];
 
 // Work, certification, leadership and education only, newest first. Projects have their own section.
@@ -36,7 +37,7 @@ export const timeline: { when: string; title: string; detail: string }[] = [
     when: "May – Jul 2026",
     title: "AI Intern · Hexaware Technologies",
     detail:
-      "Built 4+ AI agents in Oracle Fusion Cloud AI Agent Studio for two supply-chain domains, Inventory Management and Procurement. The agents combine business context, structured data and enterprise APIs, and I used prompt engineering to improve how they retrieve information and automate tasks.",
+      "Built 4+ AI agents in Oracle Fusion Cloud AI Agent Studio for two supply-chain domains, Inventory Management and Procurement. The agents combine business context, structured data and enterprise APIs, and I used prompt engineering to improve how they find information and automate tasks.",
   },
   {
     when: "2025",
@@ -62,12 +63,12 @@ export const timeline: { when: string; title: string; detail: string }[] = [
 ];
 
 export const sections = [
+  { id: "featured", label: "Work" },
+  { id: "projects", label: "All projects" },
   { id: "about", label: "About" },
-  { id: "featured", label: "Featured" },
-  { id: "projects", label: "Projects" },
+  { id: "timeline", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "github", label: "GitHub" },
-  { id: "timeline", label: "Journey" },
   { id: "contact", label: "Contact" },
 ] as const;
 

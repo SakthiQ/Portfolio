@@ -1,7 +1,8 @@
 import { GoogleGenAI, type Content, type GenerateContentResponse } from "@google/genai";
 import { buildSystemPrompt } from "@/lib/knowledge";
 import { buildToolDeclarations, TOOL_NAMES } from "@/lib/chatTools";
-import { getAllTags, getProjects } from "@/lib/content";
+import { getAllTags, getKnowledgeDocs, getProjects } from "@/lib/content";
+import { fallbackAnswer, parseFaq, projectDocs } from "@/lib/fallback";
 import { rateLimit } from "@/lib/rateLimit";
 import { sections, site } from "@/lib/site";
 import type { ChatStreamEvent, Project } from "@/lib/types";
@@ -70,9 +71,6 @@ export async function POST(req: Request) {
     });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return bad(503, "The chatbot isn't configured yet (missing GEMINI_API_KEY).");
-
   let body: { messages?: InMessage[] };
   try {
     body = await req.json();
@@ -99,6 +97,23 @@ export async function POST(req: Request) {
   }));
 
   const projects = getProjects();
+
+  // Used when no model can answer: the closest FAQ entry or project from the site's own text.
+  const offline = () => {
+    const faq = getKnowledgeDocs().find((d) => d.name === "faq.md")?.body ?? "";
+    const answer = fallbackAnswer(last.content, [...parseFaq(faq), ...projectDocs(projects)]);
+    return answer && `The AI is unavailable right now, so here is the closest match from the site.\n\n${answer}`;
+  };
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    const answer = offline();
+    if (!answer) return bad(503, "The AI is unavailable right now. Please use the Contact section.");
+    return new Response(JSON.stringify({ t: "text", v: answer } satisfies ChatStreamEvent) + "\n", {
+      headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
+
   const config = {
     systemInstruction: buildSystemPrompt(),
     tools: [{ functionDeclarations: buildToolDeclarations(projects.map((p) => p.slug), getAllTags()) }],
@@ -197,10 +212,9 @@ export async function POST(req: Request) {
           closed = true; // the visitor went away; stop writing
         }
       };
+      let wroteText = false;
       try {
         let calls: Call[] = [];
-        let wroteText = false;
-
         // One model call per message. If a model fails before any text reached the visitor, try the next one.
         while (true) {
           calls = [];
@@ -250,7 +264,8 @@ export async function POST(req: Request) {
           : retryable(err)
             ? "The AI is very busy right now. Please try again in a minute."
             : "Something went wrong talking to the AI. Please try again.";
-        send({ t: "error", v: friendly });
+        const answer = wroteText ? null : offline();
+        send(answer ? { t: "text", v: answer } : { t: "error", v: friendly });
       } finally {
         if (!closed) {
           closed = true;

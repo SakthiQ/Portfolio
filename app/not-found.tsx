@@ -2,14 +2,17 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="relative z-10 mx-auto flex min-h-[70vh] max-w-xl flex-col justify-center px-4 pt-20 font-mono">
-      <p className="text-sm text-muted">
-        <span className="text-accent">sakthi@portfolio</span> <span className="text-cyan">~</span> $ cd this-page
+    <main className="mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-center px-5 pt-20 sm:px-8">
+      <h1 className="display text-5xl">No source found for this page</h1>
+      <p className="mt-5 text-lg text-muted">The link may be old, or the address may have a typo.</p>
+      <p className="mt-8 flex flex-wrap gap-6">
+        <Link href="/" className="link">
+          Go to the home page
+        </Link>
+        <Link href="/#projects" className="link">
+          See all projects
+        </Link>
       </p>
-      <p className="mt-2 text-sm text-rose">bash: cd: this-page: No such file or directory (404)</p>
-      <Link href="/" className="mt-8 text-sm text-accent hover:underline">
-        $ cd ~ <span className="text-faint"># go home</span>
-      </Link>
     </main>
   );
 }

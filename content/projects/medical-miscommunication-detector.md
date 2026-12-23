@@ -3,7 +3,7 @@ title: Medical Miscommunication Detector
 tagline: Turns hard-to-read medical reports into plain language, without diagnosing or making things up.
 year: 2026
 featured: false
-order: 6
+order: 4.5
 status: Prototype
 stack: [Python, FastAPI, PyTorch, Hugging Face Transformers, Llama 3, FAISS, Sentence-Transformers, JavaScript]
 tags: [Python, AI/ML, Healthcare]

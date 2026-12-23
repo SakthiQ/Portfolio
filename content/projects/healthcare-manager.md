@@ -1,35 +1,44 @@
 ---
 title: Healthcare Appointment & Follow-up Manager
-tagline: Patient booking and doctor scheduling that can't double-book, even under load.
+tagline: Clinic booking that can't double-book, with AI that handles the paperwork and never blocks the visit.
 year: 2026
 featured: true
 order: 2
 status: Active
-stack: [Python, FastAPI, React 18, TypeScript, Vite, SQLAlchemy, PostgreSQL, Redis, Alembic, Docker, Nginx]
-tags: [Python, Backend, Distributed Systems, React, Healthcare]
+stack: [Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, React, TypeScript, Vite, Docker, GitHub Actions]
+tags: [Python, Backend, AI/ML, React, Healthcare]
 github: https://github.com/SakthiQ/Healthcare-Appointment-Follow-up-Manager
 highlights:
-  - Anti-double-booking engine using Redis locks plus database transaction checks
-  - Transactional outbox so emails and calendar syncs are never lost
-  - 137 unit, integration and concurrency tests
+  - When 100 patients raced for one slot in a local load test, exactly one got it
+  - Bookings still work when the AI, email or calendar service is down
+  - 284 backend and 122 frontend tests, plus a separate check against real PostgreSQL
 ---
 
 ## The problem
-Appointment systems break at the worst moment: when many patients try to book the same slot at once. Race conditions cause double bookings, and side effects like confirmation emails or calendar invites get lost when a service goes down.
+Appointment systems break when many patients want the same slot at once. Two requests both check, both see a free slot, and both book it. The other weak point is everything around the booking: if the email or calendar service is down, a booking shouldn't fail because of it.
 
 ## What I built
-A patient appointment booking, doctor scheduling and automated follow-up platform with a **FastAPI** backend and a **React 18 + TypeScript + Vite** frontend.
+An open-source clinic platform with separate portals for patients, doctors and admins.
 
-- **Anti-double-booking concurrency engine:** combines Redis atomic `SET NX EX` distributed locks with transactional checks in the database, so two simultaneous bookings for the same slot can't both succeed.
-- **Graceful in-memory fallback:** in local development without Redis, it falls back to thread-safe leased mutexes, so the app still runs.
-- **Transactional outbox pattern:** email notifications, Google Calendar syncs and AI follow-ups are written to an outbox in the same transaction as the booking, then streamed out. Nothing is lost during an outage.
-- **Mock and live providers:** a `DEMO_MODE` toggle switches OpenAI, Google Calendar OAuth2 and SMTP between mock and live.
+- **Patients** search for a doctor, hold a slot for 10 minutes while they book, describe symptoms before the visit and read a plain-language summary afterwards.
+- **Doctors** see a short AI pre-visit summary, then record the consultation and prescription.
+- **Admins** manage doctors, working hours and leave, invite staff, and review an audit log.
 
-## Architecture
-React SPA → FastAPI ASGI gateway (4 workers) ↔ PostgreSQL (ACID storage + outbox) and Redis (Redlock + slot leases) → outbox event streamer (email, calendar, AI).
+## How it prevents double booking
+The database has the final say, not the application code.
 
-## Engineering
-- SQLAlchemy ORM with Alembic migrations and Pydantic v2 settings and schemas.
-- Repository layer, circuit breakers, and admin bootstrap and demo seed scripts.
-- **137 tests** covering units, integration and concurrency.
-- Multi-stage Docker build, plus a multi-replica Docker Compose + Nginx production setup.
+- A **PostgreSQL exclusion constraint** rejects any two overlapping active appointments for the same doctor, whatever their start times.
+- A **partial unique index** allows only one active hold per slot.
+- Releasing the hold and inserting the appointment happen in **one transaction**. If the insert loses the race, everything rolls back and the patient keeps their hold.
+
+The first version had only a unique index on start time, which misses appointments that overlap but start at different times. The exclusion constraint closes that gap.
+
+## When other services fail
+Email and calendar jobs are saved with the booking and sent by a background worker, which retries failures a limited number of times. AI answers must match a strict format before anyone sees them. If the AI fails, the visit carries on without it.
+
+## Results
+- One process served **600 signed-in users browsing at once** at 266 requests a second in a local load test, with 95% of responses under 51 ms.
+- **284 backend and 122 frontend tests** pass. A separate script proves the booking guarantees against a real PostgreSQL server on every push.
+
+## What isn't proven yet
+The live AI, email and Google Calendar connections haven't been tested against real accounts. The tests and demo mode use offline stand-ins.

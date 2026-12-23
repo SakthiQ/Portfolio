@@ -1,60 +1,88 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { Github } from "@/components/icons";
-import { Reveal, SectionHeading } from "../Reveal";
-import type { ProjectSummary } from "@/lib/types";
+import { SectionHeading } from "../SectionHeading";
 import { AskAboutButton } from "../chat/AskAboutButton";
+import { CheckerDemo } from "../work/CheckerDemo";
+import { RaceDemo } from "../work/RaceDemo";
+import { CadScores, DealResults } from "../work/figures";
+import type { ProjectSummary } from "@/lib/types";
+
+const FIGURES: Record<string, { node: ReactNode; wide?: boolean }> = {
+  "atts-rag": { node: <CheckerDemo />, wide: true },
+  "healthcare-manager": { node: <RaceDemo />, wide: true },
+  "deal-review-pipeline": { node: <DealResults /> },
+  "cad-assembly-inspection": { node: <CadScores /> },
+};
+
+function Intro({ p }: { p: ProjectSummary }) {
+  return (
+    <div>
+      <h3 className="text-2xl font-semibold leading-tight sm:text-3xl">
+        <Link href={`/projects/${p.slug}`} className="hover:underline hover:decoration-2 hover:underline-offset-4">
+          {p.title}
+        </Link>
+      </h3>
+      <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">{p.tagline}</p>
+    </div>
+  );
+}
+
+function Details({ p }: { p: ProjectSummary }) {
+  return (
+    <div>
+      <ul className="space-y-2">
+        {p.highlights.map((h) => (
+          <li key={h} className="relative pl-5 leading-relaxed before:absolute before:left-0 before:top-[0.8em] before:h-0.5 before:w-2.5 before:bg-accent">
+            {h}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-sm leading-relaxed text-muted">Built with {p.stack.slice(0, 6).join(", ")}</p>
+      <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+        <Link href={`/projects/${p.slug}`} className="link font-semibold" aria-label={`Read the case study: ${p.title}`}>
+          Read the case study
+        </Link>
+        {p.github && (
+          <a href={p.github} target="_blank" rel="noreferrer" className="link" aria-label={`Source code: ${p.title}`}>
+            Source code
+          </a>
+        )}
+        <AskAboutButton title={p.title} />
+      </p>
+    </div>
+  );
+}
 
 export function Featured({ projects }: { projects: ProjectSummary[] }) {
   return (
-    <section id="featured" className="relative z-10 mx-auto max-w-6xl px-4 py-24 sm:px-6">
-      <SectionHeading index="02" title="Featured work" subtitle="Two projects that show how I think: one about trustworthy AI, one about correctness under concurrency." />
-      <div className="space-y-8">
-        {projects.map((p, i) => (
-          <Reveal key={p.slug} delay={i * 0.05}>
-            <article className="group relative overflow-clip rounded-2xl border border-line bg-surface p-6 transition hover:border-accent/50 sm:p-8">
-              <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-accent/5 blur-3xl transition group-hover:bg-accent/10" aria-hidden />
-              <div className="relative grid gap-8 lg:grid-cols-[1.3fr_1fr]">
-                <div>
-                  <p className="font-mono text-xs text-faint">
-                    <span className="text-accent">featured</span> · {p.year} · {p.status.toLowerCase()}
-                  </p>
-                  <h3 className="mt-3 text-2xl font-semibold tracking-tight text-fg">
-                    <Link href={`/projects/${p.slug}`} className="after:absolute after:inset-0">
-                      {p.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-3 text-muted">{p.tagline}</p>
-                  <ul className="mt-5 space-y-2">
-                    {p.highlights.map((h) => (
-                      <li key={h} className="flex gap-2 text-sm text-[#c9d3de]">
-                        <span className="font-mono text-accent">›</span> {h}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="relative z-10 mt-6 flex flex-wrap items-center gap-4 font-mono text-sm">
-                    <Link href={`/projects/${p.slug}`} className="inline-flex items-center gap-1 text-accent hover:underline">
-                      read case study <ArrowUpRight size={14} aria-hidden />
-                    </Link>
-                    {p.github && (
-                      <a href={p.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-fg">
-                        <Github size={14} aria-hidden /> code
-                      </a>
-                    )}
-                    <AskAboutButton title={p.title} />
+    <section id="featured" className="border-t-4 border-fg">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <SectionHeading title="Work" subtitle="Four projects about the same question: how do you know the answer is right? The first two you can try here." />
+        <div className="space-y-24">
+          {projects.map((p) => {
+            const fig = FIGURES[p.slug];
+            if (fig?.wide) {
+              return (
+                <article key={p.slug}>
+                  <Intro p={p} />
+                  <div className="mt-8">{fig.node}</div>
+                  <div className="mt-8 max-w-3xl">
+                    <Details p={p} />
                   </div>
+                </article>
+              );
+            }
+            return (
+              <article key={p.slug} className="grid gap-8 lg:grid-cols-2 lg:gap-14">
+                <div className="space-y-6">
+                  <Intro p={p} />
+                  <Details p={p} />
                 </div>
-                <div className="flex flex-wrap content-start gap-2">
-                  {p.stack.map((s) => (
-                    <span key={s} className="rounded-md border border-line bg-bg/60 px-2.5 py-1 font-mono text-xs text-muted">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          </Reveal>
-        ))}
+                <div className="self-start">{fig?.node}</div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
